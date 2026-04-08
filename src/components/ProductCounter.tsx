@@ -15,7 +15,7 @@ function ProductCounter({
   products,
   setProducts,
 }: ProductCounterType) {
-  const [counter, setCounter] = useState(1);
+  const [counter, setCounter] = useState(product.quantity);
 
   const setQuantityOfProduct = (counter: number) => {
     const prod = products.find((p: Product) => p.id === product.id);
@@ -36,12 +36,8 @@ function ProductCounter({
         <span
           className="cursor-pointer p-2 text-center text-red-600"
           onClick={() => {
-            let newCounter = 0;
-            if (counter > 0) {
-              newCounter = counter - 1;
-            } else {
-              newCounter = 1;
-            }
+            let newCounter = counter - 1;
+            if (newCounter === 0) newCounter = 1;
             setCounter(newCounter);
             setQuantityOfProduct(newCounter);
           }}
