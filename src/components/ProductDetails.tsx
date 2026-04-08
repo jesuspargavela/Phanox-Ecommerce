@@ -117,6 +117,18 @@ function ProductDetails({ product }: ProductType) {
                 );
               })}
             </ul>
+            <div className="mt-15 flex justify-around">
+              <h2 className="font-bold">Subtotal:</h2>
+              <h2 className="font-bold">$lol</h2>
+            </div>
+            <div className="mt-7 flex">
+              <button
+                className="w-full rounded-xl bg-red-600 p-3 text-2xl text-white"
+                type="button"
+              >
+                PAY WITH STRIPE
+              </button>
+            </div>
           </div>
         </div>
       </Drawer>
