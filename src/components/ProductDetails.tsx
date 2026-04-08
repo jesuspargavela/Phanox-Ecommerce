@@ -23,17 +23,21 @@ function ProductDetails({ product }: ProductType) {
 
   const [isOpen, setIsOpen] = useState(false);
 
+  const [subtotal, setSubtotal] = useState(0);
+
   const insertIntoCart = (product: Product) => {
     const prod = products.find((p: Product) => p.id === product.id);
     if (prod) return;
     const newProducts = [...products, product];
     setCart((prevState) => prevState + 1);
     setProducts(newProducts);
+    setSubtotal((prevState) => prevState + product.price);
   };
 
   const deleteProductFromCart = (product: Product) => {
     setCart((prevState) => prevState - 1);
     setProducts(products.filter((p: Product) => p.id !== product.id));
+    setSubtotal((prevState) => prevState - product.price);
   };
 
   return (
@@ -103,6 +107,7 @@ function ProductDetails({ product }: ProductType) {
                           product={p}
                           products={products}
                           setProducts={setProducts}
+                          setSubtotal={setSubtotal}
                         />
                       </div>
                       <div className="flex flex-col gap-y-20">
@@ -119,11 +124,11 @@ function ProductDetails({ product }: ProductType) {
             </ul>
             <div className="mt-15 flex justify-around">
               <h2 className="font-bold">Subtotal:</h2>
-              <h2 className="font-bold">$lol</h2>
+              <h2 className="font-bold">${subtotal}</h2>
             </div>
             <div className="mt-7 flex">
               <button
-                className="w-full rounded-xl bg-red-600 p-3 text-2xl text-white"
+                className="w-full cursor-pointer rounded-xl bg-red-600 p-3 text-2xl text-white"
                 type="button"
               >
                 PAY WITH STRIPE
