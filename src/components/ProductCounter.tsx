@@ -26,8 +26,7 @@ function ProductCounter({
         return { ...p, ...prod };
       } else return { ...p };
     });
-    setProducts([...newQuantityProductArray]);
-    console.log(products);
+    setProducts(newQuantityProductArray);
   };
 
   return (
