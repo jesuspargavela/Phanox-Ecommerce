@@ -31,6 +31,11 @@ function ProductDetails({ product }: ProductType) {
     setProducts(newProducts);
   };
 
+  const deleteProductFromCart = (product: Product) => {
+    setCart((prevState) => prevState - 1);
+    setProducts(products.filter((p: Product) => p.id !== product.id));
+  };
+
   return (
     <>
       <section className="m-20 flex gap-x-6">
@@ -42,7 +47,7 @@ function ProductDetails({ product }: ProductType) {
           />
           <ImageGallery title={product.title} path={product.path} />
         </article>
-        <article className="flex flex-col items-start gap-y-2">
+        <article className="flex flex-col items-start gap-y-5">
           <h1 className="text-3xl font-bold">{product.title}</h1>
           <StarRating />
           <h3 className="font-bold">Details:</h3>
@@ -50,12 +55,6 @@ function ProductDetails({ product }: ProductType) {
           <h2 className="mt-2 text-2xl font-bold text-red-600">
             ${product.price}
           </h2>
-          <div className="flex items-baseline gap-x-2">
-            <label htmlFor="quantity" className="font-bold">
-              Quantity:
-            </label>
-            <ProductCounter />
-          </div>
           <div className="flex gap-x-5">
             <button
               className="cursor-pointer border px-10 py-2 text-red-600 transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110"
@@ -78,7 +77,10 @@ function ProductDetails({ product }: ProductType) {
       <Drawer isOpen={isOpen} setIsOpen={setIsOpen}>
         <div className="flex flex-col gap-y-10">
           <div className="flex items-center gap-x-2">
-            <FaChevronLeft className="cursor-pointer" onClick={() => setIsOpen((prevState) => !prevState)}/>
+            <FaChevronLeft
+              className="cursor-pointer"
+              onClick={() => setIsOpen((prevState) => !prevState)}
+            />
             <h2 className="font-bold">Your Cart</h2>
             <span className="font-bold text-red-600">({cart} items)</span>
           </div>
@@ -97,11 +99,18 @@ function ProductDetails({ product }: ProductType) {
                     <div className="flex w-full justify-between">
                       <div className="flex flex-col gap-y-15">
                         <h1 className="text-xl font-extrabold">{p.title}</h1>
-                        <ProductCounter />
+                        <ProductCounter
+                          product={p}
+                          products={products}
+                          setProducts={setProducts}
+                        />
                       </div>
                       <div className="flex flex-col gap-y-20">
                         <h1 className="text-xl font-extrabold">${p.price}</h1>
-                        <FaTimes className="text-red-600" />
+                        <FaTimes
+                          className="cursor-pointer text-red-600"
+                          onClick={() => deleteProductFromCart(product)}
+                        />
                       </div>
                     </div>
                   </li>

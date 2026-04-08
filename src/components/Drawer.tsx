@@ -28,7 +28,7 @@ function Drawer({ children, isOpen, setIsOpen }: DrawerType) {
     return () => {
       document.removeEventListener("keyup", handleEscapeKey);
     };
-  }, [isOpen]);
+  }, [isOpen, setIsOpen]);
 
   return (
     isOpen && (
