@@ -37,7 +37,7 @@ function ProductDetails({ product }: ProductType) {
   const deleteProductFromCart = (product: Product) => {
     setCart((prevState) => prevState - 1);
     setProducts(products.filter((p: Product) => p.id !== product.id));
-    setSubtotal((prevState) => prevState - product.price);
+    setSubtotal((prevState) => prevState - product.price * product.quantity);
   };
 
   return (
@@ -128,7 +128,7 @@ function ProductDetails({ product }: ProductType) {
             </div>
             <div className="mt-7 flex">
               <button
-                className="w-full cursor-pointer rounded-xl bg-red-600 p-3 text-2xl text-white"
+                className="w-full cursor-pointer rounded-xl bg-red-600 p-3 text-2xl text-white transition delay-150 duration-300 ease-in-out hover:-translate-y-1 hover:scale-110"
                 type="button"
               >
                 PAY WITH STRIPE
