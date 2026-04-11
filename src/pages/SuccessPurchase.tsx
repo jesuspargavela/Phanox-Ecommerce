@@ -21,7 +21,7 @@ function SuccessPurchase() {
     setCart(0);
     setProducts([]);
     confettiFireworks();
-  }, []);
+  }, [setCart, setProducts]);
 
   return (
     <>

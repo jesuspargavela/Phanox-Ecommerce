@@ -7,14 +7,8 @@ function Hero() {
         <h3>Beats solo</h3>
         <h1 className="text-6xl font-bold">Wireless</h1>
         <h1 className="-mt-5 text-9xl font-bold text-white">HEADPHONE</h1>
-        <button
-          type="button"
-          className="ml-4 w-1/4 cursor-pointer rounded-xl bg-red-500 p-1 text-white"
-        >
-          Shop wireless headphone
-        </button>
       </article>
-      <article className="absolute bottom-57 left-128">
+      <article className="absolute bottom-64 left-128">
         <img
           className="h-115"
           src="headphones_a_1.webp"

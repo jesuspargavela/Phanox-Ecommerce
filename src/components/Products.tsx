@@ -24,7 +24,7 @@ function Products() {
             style={i === 5 ? { gridColumnStart: 2 } : {}}
             className="flex flex-col items-start rounded-xl"
             onClick={() =>
-              navigate(`/product/${product.title}`, { state: product })
+              navigate(`/product/${product.id}`, { state: product })
             }
           >
             <img

@@ -20,7 +20,7 @@ function InfiniteSliderGallery() {
             key={i}
             className="flex w-44 flex-col items-start rounded-xl"
             onClick={() =>
-              navigate(`/product/${product.title}`, { state: product })
+              navigate(`/product/${product.id}`, { state: product })
             }
           >
             <img

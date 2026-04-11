@@ -18,12 +18,6 @@ function ShoppingBanner() {
         <p className="text-white">
           company that's grown from 270 to 480 employees in the last 12 months.
         </p>
-        <button
-          type="button"
-          className="w-1/4 cursor-pointer rounded-xl bg-white p-1 text-red-600"
-        >
-          Shop Now
-        </button>
       </article>
     </section>
   );

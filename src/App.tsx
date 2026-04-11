@@ -17,7 +17,7 @@ function App() {
         <Routes>
           <Route path="/" element={<MainLayout />}>
             <Route index element={<Home />} />
-            <Route path="/product/:name" element={<Product />} />
+            <Route path="/product/:id" element={<Product />} />
             <Route path="/product/success" element={<SuccessPurchase />} />
           </Route>
         </Routes>
