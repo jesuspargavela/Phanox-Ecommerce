@@ -9,7 +9,7 @@ function ShoppingBanner() {
         <h1 className="ml-2 text-8xl font-bold text-white">SMILE</h1>
         <h3 className="text-white">15 Nov to 7 dec</h3>
       </article>
-      <article className="absolute top-325 left-95">
+      <article className="absolute top-320 left-95">
         <img src="headphones_c_1.webp" alt="Shopping Headphones" />
       </article>
       <article className="flex flex-col justify-center gap-y-5">
